@@ -30,7 +30,7 @@ jobs:
           persist-credentials: false
 
       - name: Mise
-        uses: jdx/mise-action@v5.3.0
+        uses: jdx/mise-action@v5.4.0
 
       - name: Run lint
         run: |
