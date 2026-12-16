@@ -2,7 +2,7 @@
 "aqua:owenlamont/ryl" = "0.30.1"
 "github:immanuwell/dockerfile-roast" = "1.9.0"
 "pipx:codespell" = "2.4.3"
-betterleaks = "1.10.1"
+betterleaks = "2.0.2"
 editorconfig-checker = "4.0.2"
 hk = "2.17.0"
 jactionlint = "2.7.2"
