@@ -28,9 +28,9 @@ local linters = new Mapping<String, Step> {
   }
   ["codespell"] {
     check =
-      "codespell --ignore-words-list=commitish --quiet-level=7 --skip=./dist/**,./lib/**,./node_modules/** {{files}}"
+      "codespell --ignore-words-list=commitish,arbitre --quiet-level=7 --skip=./dist/**,./lib/**,./node_modules/** {{files}}"
     fix =
-      "codespell --ignore-words-list=commitish --quiet-level=7 --write-changes --skip=./dist/**,./lib/**,./node_modules/** {{files}}"
+      "codespell --ignore-words-list=commitish,arbitre --quiet-level=7 --write-changes --skip=./dist/**,./lib/**,./node_modules/** {{files}}"
   }
 }
 
