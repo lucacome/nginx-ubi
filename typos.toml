@@ -1,0 +1,4 @@
+# Ignore jdx/arbitre (formerly jdx/jactionlint) so typos doesn't rewrite it to "arbiter"
+# in hk.pkl, .github/workflows/lint.yml, or .github/workflows/actions.lock.
+[default.extend-words]
+arbitre = "arbitre"
