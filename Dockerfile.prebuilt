@@ -6,6 +6,7 @@ ENV NGINX_VERSION=${NGINX}
 ENV NJS_VERSION=${NJS}
 
 RUN set -o pipefail \
+    && microdnf --nodocs --setopt=install_weak_deps=0 update -y \
     && rpm -qa --queryformat "%{NAME}\n" | sort > installed \
     && microdnf --nodocs install -y shadow-utils diffutils \
     && groupadd --system --gid 101 nginx \
