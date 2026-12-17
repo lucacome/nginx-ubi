@@ -41,6 +41,7 @@ ENV NJS_VERSION=${NJS}
 
 RUN --mount=type=bind,from=rpm-build,source=/nginx,target=/tmp/ \
     set -o pipefail \
+    && microdnf update -y \
     && rpm -qa --queryformat "%{NAME}\n" | sort > installed \
     && microdnf --nodocs --setopt=install_weak_deps=0 install -y shadow-utils diffutils dnf \
     && rpm -qa --queryformat "%{NAME}\n" | sort > new \
