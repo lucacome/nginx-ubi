@@ -6,7 +6,7 @@ arbitre = "3.0.0"
 betterleaks = "2.0.3"
 editorconfig-checker = "4.0.2"
 hk = "2.17.0"
-markdownlint-cli2 = "0.24.2"
+markdownlint-cli2 = "0.25.0"
 pkl = "0.33.2"
 typos = "1.53.0"
 
