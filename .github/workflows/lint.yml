@@ -31,13 +31,15 @@ jobs:
 
       - name: Mise
         uses: jdx/mise-action@v5.6.2
+        with:
+          version: 2026.12.11
 
       - name: Run lint
         run: |
           mise run lint --no-progress
 
-  jactionlint:
-    name: jactionlint
+  arbitre:
+    name: arbitre
     runs-on: ubuntu-26.04
     timeout-minutes: 10
     permissions:
@@ -49,8 +51,8 @@ jobs:
         with:
           persist-credentials: false
 
-      - name: Run jactionlint
-        uses: jdx/jactionlint@v2.7.2
+      - name: Run arbitre
+        uses: jdx/arbitre@v3.0.0
         with:
           advanced-security: true
 
