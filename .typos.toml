@@ -1,0 +1,3 @@
+[default.extend-words]
+# French word ("referee") and a tool name in .mise.toml; not a typo of "arbiter"
+arbitre = "arbitre"
