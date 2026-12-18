@@ -1,8 +1,9 @@
-amends "package://github.com/jdx/hk/releases/download/v2.12.0/hk@2.12.0#/Config.pkl"
+amends "hk:/Config.pkl"
 
-import "package://github.com/jdx/hk/releases/download/v2.12.0/hk@2.12.0#/Builtins.pkl"
+import "hk:/Builtins.pkl"
 
 local linters = new Mapping<String, Step> {
+  //["arbitre"] = Builtins.jactionlint
   ["check-case-conflict"] = Builtins.check_case_conflict
   ["check-json"] = Builtins.jq
   ["check-symlinks"] = Builtins.check_symlinks
@@ -11,7 +12,6 @@ local linters = new Mapping<String, Step> {
   ["editorconfig-checker"] = Builtins.editorconfig_checker
   ["end-of-file-fixer"] = Builtins.newlines
   ["fix-smart-quotes"] = Builtins.fix_smart_quotes
-  ["jactionlint"] = Builtins.jactionlint
   ["mise"] = Builtins.mise
   ["mixed-line-ending"] = Builtins.mixed_line_ending
   ["pkl-lint"] = Builtins.pkl_format
@@ -28,9 +28,9 @@ local linters = new Mapping<String, Step> {
   }
   ["codespell"] {
     check =
-      "codespell --ignore-words-list=commitish --quiet-level=7 --skip=./dist/**,./lib/**,./node_modules/** {{files}}"
+      "codespell --ignore-words-list=commitish,arbitre --quiet-level=7 --skip=./dist/**,./lib/**,./node_modules/** {{files}}"
     fix =
-      "codespell --ignore-words-list=commitish --quiet-level=7 --write-changes --skip=./dist/**,./lib/**,./node_modules/** {{files}}"
+      "codespell --ignore-words-list=commitish,arbitre --quiet-level=7 --write-changes --skip=./dist/**,./lib/**,./node_modules/** {{files}}"
   }
 }
 
