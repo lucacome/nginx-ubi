@@ -4,7 +4,7 @@
 "pipx:codespell" = "2.4.3"
 arbitre = "3.0.0"
 betterleaks = "2.0.3"
-editorconfig-checker = "4.0.2"
+editorconfig-checker = "4.1.0"
 hk = "2.17.0"
 markdownlint-cli2 = "0.24.2"
 pkl = "0.33.2"
