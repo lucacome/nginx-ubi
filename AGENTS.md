@@ -27,7 +27,7 @@ Dockerfiles, CI workflows, and lint/tooling config.
 - `hk.pkl` — amends the shared hk config in `lucacome/common` and adds
   repo-specific steps; check `lucacome/common` for shared linters and hooks.
 - Linter configs: `.editorconfig`, `.rumdl.toml`, `.ryl.toml`,
-  `.github/arbitre.yaml`.
+  `droast.toml`, `.github/arbitre.yaml`.
 
 ## Tooling and Checks
 

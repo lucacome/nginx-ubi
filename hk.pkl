@@ -5,5 +5,5 @@ amends "hk:/git/github.com/lucacome/common@~main/hk.pkl"
 import "hk:/Builtins.pkl"
 
 steps {
-  ["dockerfile-roast"] = Builtins.droast
+  ["droast"] = Builtins.droast
 }
