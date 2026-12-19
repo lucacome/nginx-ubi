@@ -1,6 +1,6 @@
 # Security Policy
 
-## Reporting a vulnerability
+## Reporting a Vulnerability
 
 Please do not report security vulnerabilities through public issues.
 Report them privately through
@@ -9,7 +9,7 @@ Report them privately through
 Include the affected image tag or digest, steps to reproduce, and any
 relevant logs or proof of concept.
 
-## Supported versions
+## Supported Versions
 
 Security fixes are applied to `latest` and the latest NGINX version tag (for
 example `1.31.11`). Older version tags are not patched.

@@ -1,4 +1,4 @@
-# Repository guide
+# Repository Guide
 
 This repository builds UBI-based NGINX container images for `amd64`,
 `arm64`, `ppc64le`, and `s390x`. It contains no application code: just
@@ -26,10 +26,10 @@ Dockerfiles, CI workflows, and lint/tooling config.
   disables UBI patch updates. Renovate manages tool and action bumps.
 - `hk.pkl` — amends the shared hk config in `lucacome/common` and adds
   repo-specific steps; check `lucacome/common` for shared linters and hooks.
-- Linter configs: `.editorconfig`, `.markdownlint-cli2.yaml`, `.ryl.toml`,
+- Linter configs: `.editorconfig`, `.rumdl.toml`, `.ryl.toml`,
   `.github/arbitre.yaml`.
 
-## Tooling and checks
+## Tooling and Checks
 
 This project uses mise for its tools, environment variables and tasks. Run
 `mise status` before adding a version manager, an `.envrc`, or a Makefile
@@ -66,7 +66,7 @@ and `mise run --dry-run <task>`.
   values (like bare `workflow_dispatch:`) need an inline
   `# ryl disable-line rule:empty-values` comment, matching existing files.
 - Markdown is linted by the shared `rumdl` steps from `lucacome/common`,
-  which reads `.markdownlint-cli2.yaml` (`.github/` is ignored).
+  which reads `.rumdl.toml`.
 - Always keep documentation up to date when making changes: update
   `README.md` (and any other affected docs/AGENTS.md) in the same change for
   architecture/build changes, modules, image names/tags, workflows, or
@@ -84,7 +84,7 @@ and `mise run --dry-run <task>`.
 - Secrets (`DOCKER_USERNAME`, `DOCKER_PASSWORD`, `REPO_ACCESS_TOKEN`) are
   GitHub Actions secrets; never commit secrets or `.env` values.
 
-## Image versions and build args
+## Image Versions and Build Args
 
 - The NGINX version comes from the `FROM nginx:<version>` line in
   `Dockerfile`; CI greps that line and pulls `nginx:<version>` to read its

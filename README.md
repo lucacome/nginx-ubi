@@ -1,4 +1,4 @@
-# UBI based Docker image for NGINX
+# UBI Based Docker Image for NGINX
 
 <p align="left">
 <a href="https://scorecard.dev/viewer/?uri=github.com/lucacome/nginx-ubi"><img alt="OpenSSFScorecard" src="https://api.securityscorecards.dev/projects/github.com/lucacome/nginx-ubi/badge"></a>
@@ -16,18 +16,18 @@ Base image: `redhat/ubi10-minimal` (final stage), with `redhat/ubi10` as the bui
 
 NGINX modules installed: `nginx-module-xslt`, `nginx-module-image-filter` and `nginx-module-njs`.
 
-## Supported architectures
+## Supported Architectures
 
 Currently supported linux architectures: `amd64`, `arm64`, `ppc64le`, `s390x`.
 
-| Architecture | Dockerfile | NGINX source |
-| --- | --- | --- |
-| `amd64`, `arm64` | `Dockerfile.prebuilt` | Official nginx.org RPMs |
-| `ppc64le`, `s390x` | `Dockerfile` | Built from nginx.org source RPMs |
+| Architecture       | Dockerfile            | NGINX source                     |
+| ------------------ | --------------------- | -------------------------------- |
+| `amd64`, `arm64`   | `Dockerfile.prebuilt` | Official nginx.org RPMs          |
+| `ppc64le`, `s390x` | `Dockerfile`          | Built from nginx.org source RPMs |
 
 All architectures are published together as a single multi-arch image manifest.
 
-## Images and tags
+## Images and Tags
 
 The image is published to:
 
