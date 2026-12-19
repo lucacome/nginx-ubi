@@ -9,6 +9,7 @@ hk = "2.18.0"
 markdownlint-cli2 = "0.25.0"
 pkl = "0.33.2"
 typos = "1.53.0"
+wait-for-gh-rate-limit = "1.1.2"
 
 [tasks.lint]
 alias = "l"
@@ -23,3 +24,7 @@ run = "hk fix --all"
 [tasks.postlint]
 description = "Run post-lint checks"
 run = "git diff --exit-code"
+
+[settings.skills]
+auto_sync = true
+prune = true

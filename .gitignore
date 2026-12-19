@@ -1,2 +1,9 @@
 # Visual Studio Code settings
 .vscode
+
+# Local mise overrides
+mise.local.toml
+.mise.local.toml
+
+# macOS
+.DS_Store
