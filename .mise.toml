@@ -1,13 +1,12 @@
 [tools]
 "aqua:owenlamont/ryl" = "0.30.1"
-"github:immanuwell/dockerfile-roast" = "1.9.0"
-"pipx:codespell" = "2.4.3"
 arbitre = "3.0.0"
 betterleaks = "2.0.3"
+droast = "1.9.0"
 editorconfig-checker = "4.1.0"
 hk = "2.18.0"
-markdownlint-cli2 = "0.25.0"
 pkl = "0.33.2"
+rumdl = "0.4.1"
 typos = "1.53.0"
 wait-for-gh-rate-limit = "1.1.2"
 
