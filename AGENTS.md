@@ -18,14 +18,16 @@ Dockerfiles, CI workflows, and lint/tooling config.
 - `.github/workflows/update-docker-images.yml` — daily check whether the UBI
   base image changed since the published image was built; triggers
   `docker.yml` via `repository_dispatch`.
-- `.github/workflows/lint.yml` — runs `mise run lint` and arbitre.
+- `.github/workflows/lint.yml` — runs `mise run lint` (with GitHub annotations)
+  and arbitre.
 - `.github/workflows/dockerhub-description.yml` — syncs `README.md` to the
   Docker Hub repo description.
 - `renovate.json` — Renovate config (extends `github>lucacome/common`);
   disables UBI patch updates. Renovate manages tool and action bumps.
-- `hk.pkl` — hk lint/format/pre-commit hook definitions.
+- `hk.pkl` — amends the shared hk config in `lucacome/common` and adds
+  repo-specific steps; check `lucacome/common` for shared linters and hooks.
 - Linter configs: `.editorconfig`, `.markdownlint-cli2.yaml`, `.ryl.toml`,
-  `.typos.toml`, `.github/arbitre.yaml`.
+  `.github/arbitre.yaml`.
 
 ## Tooling and checks
 
@@ -44,12 +46,9 @@ target.
 - `mise run format` (alias `fmt`) — `hk fix --all`.
 - `mise run postlint` — `git diff --exit-code`; fails if format/fix left
   changes, so run `mise run format` and commit the result.
-- `hk.pkl` runs these linters: `dockerfile-roast`, `editorconfig-checker`,
-  `mise`, `pkl-lint`, `ryl`, `ryl_format`, `ryl_markdown`,
-  `ryl_markdown_format`, `markdownlint`, `codespell`, `typos`, plus generic
-  whitespace/line-ending/JSON/symlink checks. The pre-commit hook also runs
-  `betterleaks`, large-file, merge-conflict, private-key, and
-  no-commit-to-branch checks.
+- The shared hk config (`hk.pkl` in `lucacome/common`) defines the linters
+  and pre-commit checks; check it there rather than relying on this file.
+  This repo only adds the `dockerfile-roast` step.
 - `.agents/skills` contains mise-managed skill links and `.claude/skills` is
   a symlink to that directory (`[settings.skills]`); don't edit them by hand.
 
@@ -66,16 +65,16 @@ and `mise run --dry-run <task>`.
   120, double quotes, `key-ordering` disabled. Intentionally empty YAML
   values (like bare `workflow_dispatch:`) need an inline
   `# ryl disable-line rule:empty-values` comment, matching existing files.
-- Markdown is linted by `markdownlint-cli2` with `.markdownlint-cli2.yaml`;
-  `.github/` is ignored.
+- Markdown is linted by the shared `rumdl` steps from `lucacome/common`,
+  which reads `.markdownlint-cli2.yaml` (`.github/` is ignored).
 - Always keep documentation up to date when making changes: update
   `README.md` (and any other affected docs/AGENTS.md) in the same change for
   architecture/build changes, modules, image names/tags, workflows, or
   tooling. Avoid hardcoding fast-moving NGINX/UBI versions in docs where
   possible. `README.md` is published to Docker Hub as the image description,
   so outdated docs ship directly to users.
-- `codespell` and `typos` run on all files; `arbitre` is whitelisted in
-  `.typos.toml` (French word and tool name) — don't remove that entry.
+- `typos` runs on all files; the shared hk config whitelists `arbitre`
+  (French word and tool name). Put repo-specific words in `.typos.toml`.
 - Workflows: pin third-party actions to exact versions, set
   `persist-credentials: false` on checkout, use least-privilege
   `permissions`, and set `timeout-minutes` on every job (arbitre enforces a

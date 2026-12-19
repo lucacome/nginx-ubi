@@ -1,73 +1,9 @@
-amends "hk:/Config.pkl"
+// Shared linters and pre-commit checks live in https://github.com/lucacome/common
+// add only repo-specific steps here and don't redefine shared step names.
+amends "hk:/git/github.com/lucacome/common@~main/hk.pkl"
 
 import "hk:/Builtins.pkl"
 
-local linters = new Mapping<String, Step> {
-  //["arbitre"] = Builtins.jactionlint
-  ["check-case-conflict"] = Builtins.check_case_conflict
-  ["check-json"] = Builtins.jq
-  ["check-symlinks"] = Builtins.check_symlinks
-  ["destroyed-symlinks"] = Builtins.destroyed_symlinks
+steps {
   ["dockerfile-roast"] = Builtins.droast
-  ["editorconfig-checker"] = Builtins.editorconfig_checker
-  ["end-of-file-fixer"] = Builtins.newlines
-  ["fix-smart-quotes"] = Builtins.fix_smart_quotes
-  ["mise"] = Builtins.mise
-  ["mixed-line-ending"] = Builtins.mixed_line_ending
-  ["pkl-lint"] = Builtins.pkl_format
-  ["ryl_format"] = Builtins.ryl_format
-  ["ryl_markdown_format"] = Builtins.ryl_markdown_format
-  ["ryl_markdown"] = Builtins.ryl_markdown
-  ["ryl"] = Builtins.ryl
-  ["trailing-whitespace"] = Builtins.trailing_whitespace
-  ["typos"] = Builtins.typos
-  ["markdownlint"] {
-    glob = List("**/*.md")
-    check = "markdownlint-cli2 {{files}}"
-    fix = "markdownlint-cli2 --fix {{files}}"
-  }
-  ["codespell"] {
-    check =
-      "codespell --ignore-words-list=commitish,arbitre --quiet-level=7 --skip=./dist/**,./lib/**,./node_modules/** {{files}}"
-    fix =
-      "codespell --ignore-words-list=commitish,arbitre --quiet-level=7 --write-changes --skip=./dist/**,./lib/**,./node_modules/** {{files}}"
-  }
-}
-
-local precommit = new Mapping<String, Step> {
-  ["betterleaks"] = Builtins.betterleaks
-  ["check-added-large-files"] = Builtins.check_added_large_files
-  ["check-merge-conflict"] = Builtins.check_merge_conflict
-  ["detect-private-key"] = Builtins.detect_private_key
-  ["no-commit-to-branch"] = Builtins.no_commit_to_branch
-}
-
-hooks {
-  ["pre-commit"] {
-    fix = true
-    stash = "git"
-    steps {
-      ["linters"] = new Group {
-        steps = linters
-      }
-      ["postlint"] {
-        check = "mise run postlint"
-        exclusive = true
-      }
-      ["precommit"] = new Group {
-        steps = precommit
-      }
-    }
-  }
-  ["check"] {
-    steps {
-      ...linters
-    }
-  }
-  ["fix"] {
-    fix = true
-    steps {
-      ...linters
-    }
-  }
 }
