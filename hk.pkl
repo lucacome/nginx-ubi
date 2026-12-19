@@ -1,5 +1,5 @@
-// Shared linters and pre-commit checks live in lucacome/common; add only
-// repo-specific steps here and don't redefine shared step names.
+// Shared linters and pre-commit checks live in https://github.com/lucacome/common
+// add only repo-specific steps here and don't redefine shared step names.
 amends "hk:/git/github.com/lucacome/common@~main/hk.pkl"
 
 import "hk:/Builtins.pkl"
