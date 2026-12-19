@@ -1,0 +1,8 @@
+.git
+.github
+.agents
+.claude
+.ryl_cache
+.vscode
+.DS_Store
+*.md
