@@ -48,7 +48,7 @@ target.
   changes, so run `mise run format` and commit the result.
 - The shared hk config (`hk.pkl` in `lucacome/common`) defines the linters
   and pre-commit checks; check it there rather than relying on this file.
-  This repo only adds the `dockerfile-roast` step.
+  This repo only adds the `droast` step.
 - `.agents/skills` contains mise-managed skill links and `.claude/skills` is
   a symlink to that directory (`[settings.skills]`); don't edit them by hand.
 

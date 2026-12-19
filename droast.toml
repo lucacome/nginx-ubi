@@ -1,1 +1,8 @@
-skip = ["DF005", "DF020", "DF036", "DF094"]
+# Renovate manages base image and package pins.
+skip = ["DF005", "DF094"]
+
+# Final stages inherit runtime user and startup command from the base image;
+# changing them is out of scope for lint cleanup.
+[[overrides]]
+paths = ["Dockerfile", "Dockerfile.prebuilt"]
+skip = ["DF020", "DF036"]
