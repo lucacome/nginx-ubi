@@ -11,5 +11,5 @@ relevant logs or proof of concept.
 
 ## Supported versions
 
-Security fixes are applied to the latest published image. Images are tagged
-by NGINX version (for example `1.31.11`) and `latest`.
+Security fixes are applied to `latest` and the latest NGINX version tag (for
+example `1.31.11`). Older version tags are not patched.

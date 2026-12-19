@@ -6,16 +6,18 @@ Dockerfiles, CI workflows, and lint/tooling config.
 
 ## Layout
 
-- `Dockerfile` — builds NGINX from source RPMs on `redhat/ubi10-minimal`;
-  used for `linux/ppc64le` and `linux/s390x`.
+- `Dockerfile` — builds NGINX from source RPMs on `redhat/ubi10`, then
+  packages the result on `redhat/ubi10-minimal`; used for `linux/ppc64le`
+  and `linux/s390x`.
 - `Dockerfile.prebuilt` — installs official nginx.org RPMs on
   `redhat/ubi10-minimal`; used for `linux/amd64` and `linux/arm64`.
 - `.github/workflows/docker.yml` — builds both images, then combines their
   digests into one multi-arch manifest pushed to `nginxcontrib/nginx-ubi`
   (Docker Hub) and `ghcr.io/lucacome/nginx-ubi`, plus `nginxcontrib/nginx:*`
   aliases. Also scans the SBOM.
-- `.github/workflows/update-docker-images.yml` — daily check of base image
-  and NGINX image changes; triggers `docker.yml` via `repository_dispatch`.
+- `.github/workflows/update-docker-images.yml` — daily check whether the UBI
+  base image changed since the published image was built; triggers
+  `docker.yml` via `repository_dispatch`.
 - `.github/workflows/lint.yml` — runs `mise run lint` and arbitre.
 - `.github/workflows/dockerhub-description.yml` — syncs `README.md` to the
   Docker Hub repo description.
@@ -48,12 +50,13 @@ target.
   whitespace/line-ending/JSON/symlink checks. The pre-commit hook also runs
   `betterleaks`, large-file, merge-conflict, private-key, and
   no-commit-to-branch checks.
-- `.agents/skills` and `.claude/skills` are mise-managed skill symlinks
-  (`[settings.skills]`); don't edit them by hand.
+- `.agents/skills` contains mise-managed skill links and `.claude/skills` is
+  a symlink to that directory (`[settings.skills]`); don't edit them by hand.
 
-There are no unit tests. Verify changes with `mise run lint` (which mirrors
-CI's lint workflow). After editing tasks in `.mise.toml`, check them with
-`mise tasks validate` and `mise run --dry-run <task>`.
+There are no unit tests. Verify changes with `mise run lint`; CI's lint
+workflow runs the same check and also runs `arbitre` in a separate job.
+After editing tasks in `.mise.toml`, check them with `mise tasks validate`
+and `mise run --dry-run <task>`.
 
 ## Conventions
 
