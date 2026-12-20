@@ -13,11 +13,9 @@ RUN rpm --import https://nginx.org/keys/nginx_signing.key \
     "baseurl=https://nginx.org/packages/mainline/centos/10/SRPMS" \
     "gpgcheck=1" "enabled=1" "module_hotfixes=true" >> /etc/yum.repos.d/nginx.repo
 
-RUN dnf -y install rpm-build gcc make dnf-plugins-core which \
-    && dnf clean all
+RUN dnf -y install rpm-build gcc make dnf-plugins-core which
 
-RUN dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm \
-    && dnf clean all
+RUN dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm
 
 RUN nginxPackages=" \
     nginx-${NGINX_VERSION} \
@@ -39,8 +37,10 @@ ARG NJS
 ENV NGINX_VERSION=${NGINX}
 ENV NJS_VERSION=${NJS}
 
+# First microdnf command below applies available OS package updates, including potential security fixes, while minimizing documentation and optional dependencies.
 RUN --mount=type=bind,from=rpm-build,source=/nginx,target=/tmp/ \
     set -o pipefail \
+    && microdnf --nodocs --setopt=install_weak_deps=0 update -y \
     && rpm -qa --queryformat "%{NAME}\n" | sort > installed \
     && microdnf --nodocs --setopt=install_weak_deps=0 install -y shadow-utils diffutils dnf \
     && rpm -qa --queryformat "%{NAME}\n" | sort > new \
