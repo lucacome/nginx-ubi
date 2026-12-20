@@ -13,9 +13,11 @@ RUN rpm --import https://nginx.org/keys/nginx_signing.key \
     "baseurl=https://nginx.org/packages/mainline/centos/10/SRPMS" \
     "gpgcheck=1" "enabled=1" "module_hotfixes=true" >> /etc/yum.repos.d/nginx.repo
 
-RUN dnf -y install rpm-build gcc make dnf-plugins-core which
+RUN dnf -y install rpm-build gcc make dnf-plugins-core which \
+    && dnf clean all
 
-RUN dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm
+RUN dnf -y install https://dl.fedoraproject.org/pub/epel/epel-release-latest-10.noarch.rpm \
+    && dnf clean all
 
 RUN nginxPackages=" \
     nginx-${NGINX_VERSION} \

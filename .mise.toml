@@ -9,7 +9,6 @@ hk = "2.18.0"
 pkl = "0.33.2"
 rumdl = "0.4.2"
 typos = "1.53.0"
-wait-for-gh-rate-limit = "1.1.2"
 
 [tasks.lint]
 alias = "l"
