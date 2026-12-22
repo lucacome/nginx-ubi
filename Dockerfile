@@ -39,8 +39,10 @@ ARG NJS
 ENV NGINX_VERSION=${NGINX}
 ENV NJS_VERSION=${NJS}
 
+# First microdnf command below applies available OS package updates, including potential security fixes, while minimizing documentation and optional dependencies.
 RUN --mount=type=bind,from=rpm-build,source=/nginx,target=/tmp/ \
     set -o pipefail \
+    && microdnf --nodocs --setopt=install_weak_deps=0 update -y \
     && rpm -qa --queryformat "%{NAME}\n" | sort > installed \
     && microdnf --nodocs --setopt=install_weak_deps=0 install -y shadow-utils diffutils dnf \
     && rpm -qa --queryformat "%{NAME}\n" | sort > new \
