@@ -52,6 +52,6 @@ jobs:
           persist-credentials: false
 
       - name: Run arbitre
-        uses: jdx/arbitre@v3.1.0
+        uses: jdx/arbitre@v3.2.0
         with:
           advanced-security: true
