@@ -22,7 +22,7 @@ workflows:
     '.github/workflows/lint.yml':
         - 'actions/checkout@v7.0.1'
         - 'jdx/arbitre@v3.1.0'
-        - 'jdx/mise-action@v5.7.0'
+        - 'jdx/mise-action@v5.7.1'
     '.github/workflows/scorecards.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/upload-artifact@v7.0.2'
@@ -95,9 +95,9 @@ dependencies:
         repo_id: 1404951382
         uses:
             - 'github/codeql-action@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2'
-    'jdx/mise-action@v5.7.0':
-        ref: 'v5.7.0'
-        commit: 'sha1-c722c743dbd892aaee8cd40b27c07c71f159aa28'
+    'jdx/mise-action@v5.7.1':
+        ref: 'v5.7.1'
+        commit: 'sha1-a5ec3d509d64a7ab52a24d42140b1d69468bb72d'
         owner_id: 216188
         repo_id: 738284564
     'lucacome/docker-image-update-checker@v3.1.3':
