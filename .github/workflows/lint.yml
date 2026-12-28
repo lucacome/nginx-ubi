@@ -32,7 +32,7 @@ jobs:
       - name: Mise
         uses: jdx/mise-action@v5.7.1
         with:
-          version: 2026.12.20
+          version: 2026.12.21
 
       - name: Run lint
         run: |
