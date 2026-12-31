@@ -21,7 +21,7 @@ workflows:
         - 'peter-evans/dockerhub-description@v5.0.1'
     '.github/workflows/lint.yml':
         - 'actions/checkout@v7.0.1'
-        - 'jdx/arbitre@v3.2.0'
+        - 'jdx/arbitre@v3.3.0'
         - 'jdx/mise-action@v5.9.0'
     '.github/workflows/scorecards.yml':
         - 'actions/checkout@v7.0.1'
@@ -78,9 +78,9 @@ dependencies:
         commit: 'sha1-99012661954931238ded8c8b007157a8430204e1'
         owner_id: 5429470
         repo_id: 288487894
-    'github/codeql-action@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2':
-        ref: 'v4.38.2'
-        commit: 'sha1-2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2'
+    'github/codeql-action@536ab0cf61cdc964bbc218ac93b5274e7c297b2c':
+        ref: 'v4.39.7'
+        commit: 'sha1-536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
         owner_id: 9919
         repo_id: 259445878
     'github/codeql-action@v4.39.7':
@@ -88,13 +88,13 @@ dependencies:
         commit: 'sha1-536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
         owner_id: 9919
         repo_id: 259445878
-    'jdx/arbitre@v3.2.0':
-        ref: 'v3.2.0'
-        commit: 'sha1-5af0583c9b2d2fa84da88c0fa459e941abdee12b'
+    'jdx/arbitre@v3.3.0':
+        ref: 'v3.3.0'
+        commit: 'sha1-7a7f6425ae6be844ae1f26b08d837b41a190ba15'
         owner_id: 216188
         repo_id: 1404951382
         uses:
-            - 'github/codeql-action@2892aa5e19bbd11bc0cff5427e3b750a04d9e3c2'
+            - 'github/codeql-action@536ab0cf61cdc964bbc218ac93b5274e7c297b2c'
     'jdx/mise-action@v5.9.0':
         ref: 'v5.9.0'
         commit: 'sha1-186c1e6956aee58542de6e7351b962c1cfdb5f59'
